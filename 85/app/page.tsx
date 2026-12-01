@@ -279,7 +279,7 @@ export default function Home() {
   const [geminiApiKey, setGeminiApiKey] = useState('');
   const [isApiKeyLoaded, setIsApiKeyLoaded] = useState(false);
   const [showApiKeyInput, setShowApiKeyInput] = useState(false);
-  const [showSplash, setShowSplash] = useState(true);
+  const [showSplash, setShowSplash] = useState(false); // splash screen disabled
   const [supportNoticeHidden, setSupportNoticeHidden] = useState(false);
   const [supportNoticeView, setSupportNoticeView] = useState<'message' | 'venmo'>('message');
   const [isSupportModalOpen, setIsSupportModalOpen] = useState(false);
@@ -2977,22 +2977,7 @@ Return proposed memory entries and ask for confirmation before saving.`
               onClick={() => setSupportNoticeView('venmo')}
               className="flex items-center gap-2 text-zinc-300 hover:text-white transition-colors"
             >
-              <svg className="h-4 w-4 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 65">
-                <mask id="gemini-support-mask" style={{ maskType: 'alpha' }} maskUnits="userSpaceOnUse" x="0" y="0" width="65" height="65">
-                  <path d="M32.447 0c.68 0 1.273.465 1.439 1.125a38.904 38.904 0 001.999 5.905c2.152 5 5.105 9.376 8.854 13.125 3.751 3.75 8.126 6.703 13.125 8.855a38.98 38.98 0 005.906 1.999c.66.166 1.124.758 1.124 1.438 0 .68-.464 1.273-1.125 1.439a38.902 38.902 0 00-5.905 1.999c-5 2.152-9.375 5.105-13.125 8.854-3.749 3.751-6.702 8.126-8.854 13.125a38.973 38.973 0 00-2 5.906 1.485 1.485 0 01-1.438 1.124c-.68 0-1.272-.464-1.438-1.125a38.913 38.913 0 00-2-5.905c-2.151-5-5.103-9.375-8.854-13.125-3.75-3.749-8.125-6.702-13.125-8.854a38.973 38.973 0 00-5.905-2A1.485 1.485 0 010 32.448c0-.68.465-1.272 1.125-1.438a38.903 38.903 0 005.905-2c5-2.151 9.376-5.104 13.125-8.854 3.75-3.749 6.703-8.125 8.855-13.125a38.972 38.972 0 001.999-5.905A1.485 1.485 0 0132.447 0z" fill="#000"/>
-                </mask>
-                <g mask="url(#gemini-support-mask)">
-                  <path d="M-5.859 50.734c7.498 2.663 16.116-2.33 19.249-11.152 3.133-8.821-.406-18.131-7.904-20.794-7.498-2.663-16.116 2.33-19.25 11.151-3.132 8.822.407 18.132 7.905 20.795z" fill="#FFE432"/>
-                  <path d="M27.433 21.649c10.3 0 18.651-8.535 18.651-19.062 0-10.528-8.35-19.062-18.651-19.062S8.78-7.94 8.78 2.587c0 10.527 8.35 19.062 18.652 19.062z" fill="#FC413D"/>
-                  <path d="M20.184 82.608c10.753-.525 18.918-12.244 18.237-26.174-.68-13.93-9.95-24.797-20.703-24.271C6.965 32.689-1.2 44.407-.519 58.337c.681 13.93 9.95 24.797 20.703 24.271z" fill="#00B95C"/>
-                  <path d="M67.391 42.993c10.132 0 18.346-7.91 18.346-17.666 0-9.757-8.214-17.667-18.346-17.667s-18.346 7.91-18.346 17.667c0 9.757 8.214 17.666 18.346 17.666z" fill="#3186FF"/>
-                  <path d="M-13.065 40.944c9.33 7.094 22.959 4.869 30.442-4.972 7.483-9.84 5.987-23.569-3.343-30.663C4.704-1.786-8.924.439-16.408 10.28c-7.483 9.84-5.986 23.57 3.343 30.664z" fill="#FBBC04"/>
-                  <path d="M34.74 51.43c11.135 7.656 25.896 5.524 32.968-4.764 7.073-10.287 3.779-24.832-7.357-32.488C49.215 6.52 34.455 8.654 27.382 18.94c-7.072 10.288-3.779 24.833 7.357 32.49z" fill="#3186FF"/>
-                  <path d="M54.984-2.336c2.833 3.852-.808 11.34-8.131 16.727-7.324 5.387-15.557 6.631-18.39 2.78-2.833-3.853.807-11.342 8.13-16.728 7.324-5.387 15.558-6.631 18.39-2.78z" fill="#749BFF"/>
-                  <path d="M31.727 16.104C43.053 5.598 46.94-8.626 40.41-15.666c-6.53-7.04-21.006-4.232-32.332 6.274s-15.214 24.73-8.683 31.77c6.53 7.04 21.006 4.232 32.332-6.274z" fill="#FC413D"/>
-                  <path d="M8.51 53.838c6.732 4.818 14.46 5.55 17.262 1.636 2.802-3.915-.384-10.994-7.116-15.812-6.731-4.818-14.46-5.55-17.261-1.636-2.802 3.915.383 10.994 7.115 15.812z" fill="#FFEE48"/>
-                </g>
-              </svg>
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Google_Gemini_icon_2025.svg/960px-Google_Gemini_icon_2025.svg.png" alt="" className="h-4 w-4 shrink-0 object-contain" />
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={supportNoticeView}
@@ -3842,7 +3827,7 @@ Return proposed memory entries and ask for confirmation before saving.`
         </div>
       ) : view === 'recents' ? (
         // RECENTS VIEW
-        <div className="max-w-4xl w-full relative z-10 shrink-0 mx-auto px-6 pt-24 pb-16 min-h-[80vh]">
+        <div className="max-w-4xl w-full relative z-10 shrink-0 mx-auto px-6 pt-10 pb-16 min-h-[80vh]">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
             <h1 className="text-3xl font-semibold tracking-tight text-zinc-950 mb-2 md:mb-0">History <span className="ml-2 align-middle text-sm font-medium text-zinc-400">{recents.length}</span></h1>
             
