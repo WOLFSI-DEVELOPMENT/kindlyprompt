@@ -105,6 +105,20 @@ const ImageIcon = createHugeIcon(Image01Icon);
 const Labs = createHugeIcon(AiChemistry02Icon);
 const Link = createHugeIcon(Link01Icon);
 const Paintbrush = createHugeIcon(PaintBrush01Icon);
+
+// AI thinking / waiting indicator: three dots, nothing else.
+const ThinkingDots = ({ className = '' }: { className?: string }) => (
+  <span className={`inline-flex items-center gap-1.5 ${className}`} role="status" aria-label="Working">
+    {[0, 1, 2].map((i) => (
+      <motion.i
+        key={i}
+        animate={{ y: [0, -4, 0], opacity: [0.35, 1, 0.35] }}
+        transition={{ duration: 1.1, repeat: Infinity, delay: i * 0.15, ease: 'easeInOut' }}
+        className="block h-1.5 w-1.5 rounded-full bg-zinc-500"
+      />
+    ))}
+  </span>
+);
 const Zap = createHugeIcon(FlashIcon);
 const Search = createHugeIcon(Search01Icon);
 const FileText = createHugeIcon(File01Icon);
@@ -3601,13 +3615,13 @@ Return proposed memory entries and ask for confirmation before saving.`
               'Curated high-performance prompts for vibe coding, UI design, dashboards, portfolios, and launch-ready interfaces.',
               libraryTickerItems,
             )}
-            <div className="relative z-20 mx-auto -mt-4 mb-12 flex w-full max-w-md items-center gap-3 rounded-full bg-[#242424]/95 px-5 py-3 shadow-[0_18px_48px_rgba(0,0,0,0.34)] backdrop-blur-xl">
+            <div className="relative z-20 mx-auto -mt-4 mb-12 flex w-full max-w-md items-center gap-3 rounded-full bg-[#ececec] px-5 py-3">
               <Search size={17} className="shrink-0 text-zinc-500" />
               <input
                 value={librarySearch}
                 onChange={(e) => setLibrarySearch(e.target.value)}
                 placeholder="Search prompts"
-                className="w-full bg-transparent text-sm font-medium text-zinc-100 outline-none placeholder:text-zinc-500"
+                className="w-full bg-transparent text-sm font-medium text-zinc-900 outline-none placeholder:text-zinc-500"
               />
             </div>
           </div>
@@ -3664,23 +3678,23 @@ Return proposed memory entries and ask for confirmation before saving.`
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.05 }}
-                className="bg-[#151515] rounded-[22px] p-2.5 flex flex-col gap-4 transition-colors hover:bg-[#191919] group"
+                className="bg-[#f5f5f3] rounded-[22px] p-2.5 flex flex-col gap-4 transition-colors hover:bg-[#ececec] group"
               >
-                <div className="h-32 rounded-[18px] bg-[#2a2a2c] p-5 flex flex-col justify-between overflow-hidden">
+                <div className="h-32 rounded-[18px] bg-[#ebebe8] p-5 flex flex-col justify-between overflow-hidden">
                   <div className="flex items-center gap-2">
-                    <div className="h-2 w-2 rounded-full bg-zinc-500/60" />
-                    <div className="h-2 w-2 rounded-full bg-zinc-500/40" />
-                    <div className="h-2 w-2 rounded-full bg-zinc-500/30" />
+                    <div className="h-2 w-2 rounded-full bg-zinc-400/70" />
+                    <div className="h-2 w-2 rounded-full bg-zinc-400/50" />
+                    <div className="h-2 w-2 rounded-full bg-zinc-400/30" />
                   </div>
-                  <div className="space-y-2 opacity-70">
-                    <div className="h-3 w-3/4 rounded-full bg-zinc-700" />
-                    <div className="h-3 w-1/2 rounded-full bg-zinc-700" />
-                    <div className="h-3 w-2/3 rounded-full bg-zinc-700" />
+                  <div className="space-y-2">
+                    <div className="h-3 w-3/4 rounded-full bg-zinc-300" />
+                    <div className="h-3 w-1/2 rounded-full bg-zinc-300" />
+                    <div className="h-3 w-2/3 rounded-full bg-zinc-300" />
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-2 px-2">
-                  <h3 className="text-zinc-100 font-bold text-lg">{item.title}</h3>
+                <div className="flex flex-col gap-1.5 px-2">
+                  <h3 className="text-zinc-950 font-semibold text-[17px] tracking-tight">{item.title}</h3>
                   <p className="text-zinc-500 text-sm leading-relaxed line-clamp-2">{item.description}</p>
                 </div>
                 
@@ -3693,7 +3707,7 @@ Return proposed memory entries and ask for confirmation before saving.`
                       setLibraryCopiedIdx(idx);
                       setTimeout(() => setLibraryCopiedIdx(null), 2000);
                     }}
-                    className="flex-1 flex items-center justify-center px-4 py-2.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded-full text-xs font-bold transition-all border-none relative overflow-hidden"
+                    className="flex-1 flex items-center justify-center px-4 py-2.5 bg-[#ebebe8] hover:bg-[#e0e0dc] text-zinc-800 rounded-full text-xs font-semibold transition-all border-none relative overflow-hidden"
                   >
                     <AnimatePresence mode="wait">
                       {libraryCopiedIdx === idx ? (
@@ -3704,7 +3718,7 @@ Return proposed memory entries and ask for confirmation before saving.`
                           exit={{ y: -20, opacity: 0 }}
                           className="flex items-center gap-2"
                         >
-                          <Check size={14} className="text-emerald-400" /> COPIED
+                          <Check size={14} className="text-zinc-900" /> COPIED
                         </motion.div>
                       ) : (
                         <motion.div 
@@ -3721,7 +3735,7 @@ Return proposed memory entries and ask for confirmation before saving.`
                   </button>
                   <button 
                     onClick={() => openPromptResult(item)}
-                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded-full text-xs font-bold transition-all border-none"
+                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-[#000000] hover:bg-[#27272a] text-[#ffffff] rounded-full text-xs font-semibold transition-all border-none"
                   >
                     <Sparkles size={14} /> USE
                   </button>
@@ -3738,7 +3752,7 @@ Return proposed memory entries and ask for confirmation before saving.`
                       a.click();
                       URL.revokeObjectURL(url);
                     }}
-                    className="p-2.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded-full transition-all border-none"
+                    className="p-2.5 bg-[#ebebe8] hover:bg-[#e0e0dc] text-zinc-800 rounded-full transition-all border-none"
                     title="Export as file"
                   >
                     <Download size={14} />
@@ -3986,40 +4000,15 @@ Return proposed memory entries and ask for confirmation before saving.`
             animate={{ opacity: 1, y: 0 }}
             className="flex items-center justify-between px-2"
           >
-            <h2 className="text-[17px] text-zinc-100 font-medium flex items-center gap-2">
-              <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
-                <defs>
-                  <linearGradient id="sparkleGradient" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#60A5FA"/>
-                    <stop offset="50%" stopColor="#3B82F6"/>
-                    <stop offset="100%" stopColor="#2563EB"/>
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M12 2.8
-                     C12.4 6.8 13.2 8.8 15.2 10.8
-                     C17.2 12.8 19.2 13.6 23.2 14
-                     C19.2 14.4 17.2 15.2 15.2 17.2
-                     C13.2 19.2 12.4 21.2 12 25.2
-                     C11.6 21.2 10.8 19.2 8.8 17.2
-                     C6.8 15.2 4.8 14.4 0.8 14
-                     C4.8 13.6 6.8 12.8 8.8 10.8
-                     C10.8 8.8 11.6 6.8 12 2.8Z"
-                  fill="url(#sparkleGradient)"
-                  transform="translate(0 -2)"
-                />
-              </svg> AI Generated Prompt
-              {isGenerating && (
-                <span className="text-zinc-500 text-sm flex items-center gap-2 ml-4">
-                  <RefreshCw size={14} className="animate-spin" /> Generating...
-                </span>
-              )}
+            <h2 className="flex min-w-0 items-center gap-3 text-[18px] font-semibold tracking-tight text-zinc-950">
+              <span className="truncate">{isGenerating ? 'Generating' : (currentResult?.title || 'Generated prompt')}</span>
+              {isGenerating && <ThinkingDots />}
             </h2>
             <div className="flex items-center gap-4">
               <button
                  disabled={isGenerating}
                  onClick={() => setView('preview')}
-                 className="text-zinc-400 hover:text-zinc-200 text-[15px] font-medium flex items-center gap-2 transition-colors disabled:opacity-50 border border-transparent hover:bg-[#141414] px-3 py-1.5 rounded-full"
+                 className="text-zinc-600 hover:text-zinc-950 text-[14px] font-medium flex items-center gap-2 transition-colors disabled:opacity-40 hover:bg-[#ececec] px-3 py-1.5 rounded-full"
                >
                  <ArrowUpRight size={16} />
                  Expand
@@ -4030,7 +4019,7 @@ Return proposed memory entries and ask for confirmation before saving.`
                    setView('edit');
                    setChatHistory([]);
                  }}
-                 className="text-zinc-400 hover:text-zinc-200 text-[15px] font-medium flex items-center gap-2 transition-colors disabled:opacity-50 border border-transparent hover:bg-[#141414] px-3 py-1.5 rounded-full"
+                 className="text-zinc-600 hover:text-zinc-950 text-[14px] font-medium flex items-center gap-2 transition-colors disabled:opacity-40 hover:bg-[#ececec] px-3 py-1.5 rounded-full"
                >
                  <Edit3 size={16} />
                  Edit
@@ -4042,7 +4031,7 @@ Return proposed memory entries and ask for confirmation before saving.`
                    setCopied(true);
                    setTimeout(() => setCopied(false), 2000);
                  }}
-                 className="text-zinc-400 hover:text-zinc-200 text-[15px] font-medium flex items-center gap-2 transition-colors disabled:opacity-50 border border-transparent hover:bg-[#141414] px-3 py-1.5 rounded-full"
+                 className="text-zinc-600 hover:text-zinc-950 text-[14px] font-medium flex items-center gap-2 transition-colors disabled:opacity-40 hover:bg-[#ececec] px-3 py-1.5 rounded-full"
                >
                  {copied ? <Check size={16} /> : <Copy size={16} />}
                  {copied ? 'Copied' : 'Copy'}
@@ -4054,9 +4043,9 @@ Return proposed memory entries and ask for confirmation before saving.`
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="bg-[#141414] rounded-[24px] p-6 sm:p-8 relative overflow-hidden"
+            className="bg-[#f5f5f3] rounded-[24px] p-6 sm:p-8 relative overflow-hidden"
           >
-            <div className="h-[240px] text-zinc-300 whitespace-pre-wrap font-mono text-[15px] leading-relaxed overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+            <div className="h-[320px] text-zinc-800 whitespace-pre-wrap font-mono text-[14px] leading-relaxed overflow-y-auto [mask-image:linear-gradient(to_bottom,#000_84%,transparent)] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
               {isGenerating ? (
                  <div className="flex flex-col gap-4 h-full relative">
                    {modelType === 'super-agent' ? (
@@ -4076,29 +4065,21 @@ Return proposed memory entries and ask for confirmation before saving.`
                                <div className="text-sm font-bold text-zinc-100">{agent.name}</div>
                                <div className="truncate text-xs text-zinc-500">{complete ? agent.status : 'Working...'}</div>
                              </div>
-                             <div className={`flex h-7 w-7 items-center justify-center rounded-full ${complete ? 'bg-emerald-400/15 text-emerald-300' : 'bg-zinc-800 text-zinc-500'}`}>
-                               {complete ? <Check size={15} /> : <RefreshCw size={14} className="animate-spin" />}
+                             <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#ebebe8] text-zinc-700">
+                               {complete ? <Check size={15} /> : <ThinkingDots className="gap-[3px] scale-75" />}
                              </div>
                            </motion.div>
                          );
                        })}
                      </div>
                    ) : !streamedResult ? (
-                     <div className="flex flex-col gap-3 animate-pulse">
-                       <div className="h-4 bg-zinc-800/50 rounded w-3/4"></div>
-                       <div className="h-4 bg-zinc-800/50 rounded w-full"></div>
-                       <div className="h-4 bg-zinc-800/50 rounded w-5/6"></div>
-                       <div className="h-4 bg-zinc-800/50 rounded w-1/2 mt-4"></div>
-                       {agentLogs.length > 0 && (
-                         <div className="mt-4 flex flex-col gap-2 font-sans">
-                           {agentLogs.map((log) => (
-                             <div key={log.id} className="flex items-center gap-2 text-xs text-zinc-600">
-                               <RefreshCw size={12} className="animate-spin" />
-                               {log.text}
-                             </div>
-                           ))}
-                         </div>
-                       )}
+                     <div className="flex flex-col items-start gap-4 py-2 font-sans">
+                       <ThinkingDots />
+                       <div className="flex flex-col gap-1.5">
+                         {agentLogs.filter((log) => log.id !== 'start').map((log) => (
+                           <div key={log.id} className="text-xs text-zinc-500">{log.text}</div>
+                         ))}
+                       </div>
                      </div>
                    ) : (
                      <div className="flex flex-col gap-3 font-sans pb-4">
@@ -4113,7 +4094,7 @@ Return proposed memory entries and ask for confirmation before saving.`
                              {log.type === 'search' ? (
                                <Search size={14} className="text-zinc-500 shrink-0" />
                              ) : log.type === 'code' ? (
-                               <Code2 size={14} className="text-[#a46de5] shrink-0" />
+                               <Code2 size={14} className="text-zinc-500 shrink-0" />
                              ) : log.type === 'read' ? (
                                <BookOpen size={14} className="text-zinc-500 shrink-0" />
                              ) : (
@@ -4128,7 +4109,7 @@ Return proposed memory entries and ask for confirmation before saving.`
                      </div>
                    )}
                    {streamedResult && (
-                     <div className="mt-4 pt-4 border-t border-white/5 opacity-80 text-zinc-400">
+                     <div className="mt-4 opacity-80 text-zinc-600">
                        <ReactMarkdown>{extractPromptText(streamedResult) || 'Writing...'}</ReactMarkdown>
                      </div>
                    )}
@@ -4143,12 +4124,9 @@ Return proposed memory entries and ask for confirmation before saving.`
                   </div>
                 )
               )}
-              {/* Extra padding at bottom to ensure content isn't completely hidden by gradient blur */}
+              {/* Bottom padding so the last lines clear the fade-out mask */}
               <div className="h-12 w-full"></div>
             </div>
-            
-            {/* Gradient Blur at bottom */}
-             <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#141414] to-transparent pointer-events-none rounded-b-[24px]"></div>
           </motion.div>
 
           <motion.div 
@@ -4266,18 +4244,18 @@ Return proposed memory entries and ask for confirmation before saving.`
           </motion.div>
         </div>
       ) : view === 'preview' ? (
-        <div className="min-h-screen bg-[#080808] px-6 py-3">
-          <div className="sticky top-0 z-40 mx-auto mb-4 flex max-w-5xl items-center justify-between border-b border-white/5 bg-[#080808]/90 pb-4 pt-1 backdrop-blur-xl">
+        <div className="min-h-screen bg-white px-6 py-3">
+          <div className="sticky top-0 z-40 mx-auto mb-4 flex max-w-5xl items-center justify-between bg-white/80 pb-4 pt-1 backdrop-blur-xl">
             <button
               onClick={() => setView('result')}
-              className="flex items-center gap-2 rounded-full bg-[#151515] px-4 py-2 text-sm font-semibold text-zinc-300 transition-colors hover:bg-[#202020] hover:text-white"
+              className="flex items-center gap-2 rounded-full bg-[#ececec] px-4 py-2 text-sm font-semibold text-zinc-700 transition-colors hover:bg-[#e2e2e2] hover:text-zinc-950"
             >
               <X size={16} />
               Close
             </button>
             <div className="text-center">
-              <div className="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-600">Preview</div>
-              <h1 className="mt-1 text-lg font-semibold tracking-tight text-zinc-100">{currentResult?.title || 'Generated Prompt'}</h1>
+              <div className="text-xs font-medium text-zinc-500">Preview</div>
+              <h1 className="mt-0.5 text-[17px] font-semibold tracking-tight text-zinc-950">{currentResult?.title || 'Generated Prompt'}</h1>
             </div>
             <button
               onClick={() => {
@@ -4285,7 +4263,7 @@ Return proposed memory entries and ask for confirmation before saving.`
                 setCopied(true);
                 setTimeout(() => setCopied(false), 2000);
               }}
-              className="flex items-center gap-2 rounded-full bg-[#151515] px-4 py-2 text-sm font-semibold text-zinc-300 transition-colors hover:bg-[#202020] hover:text-white"
+              className="flex items-center gap-2 rounded-full bg-[#ececec] px-4 py-2 text-sm font-semibold text-zinc-700 transition-colors hover:bg-[#e2e2e2] hover:text-zinc-950"
             >
               {copied ? <Check size={16} /> : <Copy size={16} />}
               {copied ? 'Copied' : 'Copy'}
@@ -4296,27 +4274,22 @@ Return proposed memory entries and ask for confirmation before saving.`
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25 }}
-            className="mx-auto max-w-4xl rounded-[28px] bg-[#101010] px-12 py-10 shadow-[0_24px_80px_rgba(0,0,0,0.35)]"
+            className="mx-auto max-w-3xl rounded-[28px] bg-[#f5f5f3] px-10 py-10 sm:px-12"
           >
-            <div className="mb-8 border-b border-white/6 pb-7">
-              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#1d1d1d] text-zinc-300">
-                <MessageSquare size={20} />
-              </div>
-              <h2 className="text-4xl font-semibold tracking-tight text-white">{currentResult?.title || 'Generated Prompt'}</h2>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-500">
-                Read-only formatted prompt preview.
-              </p>
+            <div className="mb-8">
+              <h2 className="text-4xl font-semibold tracking-tight text-zinc-950">{currentResult?.title || 'Generated Prompt'}</h2>
+              <p className="mt-2 text-sm text-zinc-500">Read-only preview</p>
             </div>
 
-            <div className="prose prose-invert prose-zinc max-w-none
-              prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-zinc-100
-              prose-h1:text-3xl prose-h2:mt-10 prose-h2:border-b prose-h2:border-white/6 prose-h2:pb-3 prose-h2:text-2xl prose-h3:text-xl
-              prose-p:text-[16px] prose-p:leading-8 prose-p:text-zinc-300
-              prose-strong:text-white prose-strong:font-semibold
-              prose-ul:my-6 prose-ol:my-6 prose-li:my-2 prose-li:text-zinc-300 marker:prose-li:text-zinc-500
-              prose-blockquote:rounded-2xl prose-blockquote:border-l-0 prose-blockquote:bg-white/[0.04] prose-blockquote:px-5 prose-blockquote:py-3 prose-blockquote:text-zinc-300
-              prose-code:rounded-md prose-code:bg-white/8 prose-code:px-1.5 prose-code:py-0.5 prose-code:text-zinc-100 prose-code:before:content-none prose-code:after:content-none
-              prose-pre:rounded-2xl prose-pre:border prose-pre:border-white/10 prose-pre:bg-[#0b0b0b] prose-pre:p-5">
+            <div className="prose prose-zinc max-w-none
+              prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-zinc-950
+              prose-h1:text-3xl prose-h2:mt-10 prose-h2:text-2xl prose-h3:text-xl
+              prose-p:text-[15px] prose-p:leading-7 prose-p:text-zinc-700
+              prose-strong:text-zinc-950 prose-strong:font-semibold
+              prose-ul:my-5 prose-ol:my-5 prose-li:my-1.5 prose-li:text-zinc-700 marker:prose-li:text-zinc-400
+              prose-blockquote:rounded-2xl prose-blockquote:border-l-0 prose-blockquote:bg-black/[0.04] prose-blockquote:px-5 prose-blockquote:py-3 prose-blockquote:text-zinc-700
+              prose-code:rounded-md prose-code:bg-black/[0.06] prose-code:px-1.5 prose-code:py-0.5 prose-code:text-zinc-900 prose-code:before:content-none prose-code:after:content-none
+              prose-pre:rounded-2xl prose-pre:bg-white prose-pre:text-zinc-800 prose-pre:p-5">
               <ReactMarkdown>{result}</ReactMarkdown>
             </div>
           </motion.article>
